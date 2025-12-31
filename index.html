@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Portal Dispute Template Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        dark: {
+                            bg: '#0f172a',
+                            card: '#1e293b',
+                            border: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 dark:bg-dark-bg transition-colors duration-300">
+    <!-- Header -->
+    <header class="bg-white dark:bg-dark-card shadow-lg transition-colors duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Partner Portal Dispute</h1>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Priority 1 Categorization Template Generator</p>
+                </div>
+                <button id="themeToggle" class="p-3 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200">
+                    <svg class="w-6 h-6 text-gray-800 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path class="hidden dark:block" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        <path class="block dark:hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8">
+        <!-- Template Selection -->
+        <div class="bg-white dark:bg-dark-card rounded-xl shadow-lg p-8 mb-8 transition-colors duration-300">
+            <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-6">Select Dispute Type</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="selectTemplate('uncat')" class="template-btn group relative overflow-hidden bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white rounded-lg p-6 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl">
+                    <div class="relative z-10">
+                        <div class="text-3xl mb-2">📝</div>
+                        <div class="font-bold text-lg">UNCAT</div>
+                        <div class="text-sm opacity-90">Uncategorized Site</div>
+                    </div>
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                </button>
+
+                <button onclick="selectTemplate('changed')" class="template-btn group relative overflow-hidden bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white rounded-lg p-6 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl">
+                    <div class="relative z-10">
+                        <div class="text-3xl mb-2">🔄</div>
+                        <div class="font-bold text-lg">CHANGED</div>
+                        <div class="text-sm opacity-90">Category Changed</div>
+                    </div>
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                </button>
+
+                <button onclick="selectTemplate('retained')" class="template-btn group relative overflow-hidden bg-gradient-to-br from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-white rounded-lg p-6 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl">
+                    <div class="relative z-10">
+                        <div class="text-3xl mb-2">🔒</div>
+                        <div class="font-bold text-lg">RETAINED</div>
+                        <div class="text-sm opacity-90">Category Retained</div>
+                    </div>
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                </button>
+
+                <button onclick="selectTemplate('removed')" class="template-btn group relative overflow-hidden bg-gradient-to-br from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white rounded-lg p-6 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-xl">
+                    <div class="relative z-10">
+                        <div class="text-3xl mb-2">🗑️</div>
+                        <div class="font-bold text-lg">REMOVED</div>
+                        <div class="text-sm opacity-90">Security Removed</div>
+                    </div>
+                    <div class="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity duration-300"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Template Display -->
+        <div id="templateDisplay" class="bg-white dark:bg-dark-card rounded-xl shadow-lg p-8 transition-colors duration-300 hidden">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-xl font-semibold text-gray-800 dark:text-white">Generated Template</h2>
+                <button onclick="copyTemplate()" class="flex items-center gap-2 bg-primary hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    Copy Template
+                </button>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border-2 border-gray-200 dark:border-dark-border transition-colors duration-300">
+                <pre id="templateContent" class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap font-mono leading-relaxed"></pre>
+            </div>
+            <div id="copyNotification" class="hidden mt-4 p-4 bg-green-100 dark:bg-green-900 border-l-4 border-green-500 text-green-700 dark:text-green-200 rounded">
+                <p class="font-medium">✓ Template copied to clipboard!</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-dark-card mt-12 py-6 transition-colors duration-300">
+        <div class="container mx-auto px-6 text-center text-gray-600 dark:text-gray-400">
+            <p>Partner Portal Dispute Template Generator © 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to light mode
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            html.classList.add('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            const theme = html.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+        });
+
+        // Template Data
+        const templates = {
+            uncat: `Hi All,
+
+We received a Priority1 Categorization Dispute via Partner Portal 2025/12/30 09:55:35 UTC
+
+http://k9natural.uk
+
+k9natural.uk(uncat)
+⇒Primary: Pets/Veterinarian;added
+⇒Tags: Disputed, Immutable; added
+Comment: P1 dispute Partner Portal 20251230
+
+-This site is offers food for pets.`,
+
+            changed: `Hi All,
+
+We received a Priority1 Categorization Dispute via Partner Portal 2025/12/29 13:20:19 UTC
+
+http://syncequestrian.com
+
+syncequestrian.com
+Primary: Adult/Porn; changed
+Tags: InTheClear; changed
+⇒Primary: Fashion & Beauty
+⇒Tags: Disputed, Immutable
+Comment: P1 dispute Partner Portal 20251229
+
+-This site offers wraps products in online shop.`,
+
+            retained: `Hi All,
+
+We received a Priority1 Categorization Dispute via Partner Portal 2025/12/29 21:06:28 UTC
+
+http://tfrsrch.com/
+
+tfrsrch.com
+Primary: Health; changed
+Tags: Disputed,Immutable; retained
+⇒Primary: Computing & Internet
+Comment: P1 dispute Partner Portal 20251230
+
+-This site is a browser hijacker/adware.`,
+
+            removed: `Hi All,
+
+We received a Priority1 Categorization Dispute via Partner Portal 2025/12/30 21:03:52 UTC
+
+https://www.tellepsen.com
+
+tellepsen.com
+Primary: Architecture; changed
+Security: Phishing Sites; removed
+⇒Primary: Business & Commercial
+⇒Tags: Disputed,Immutable
+Comment: P1 dispute Partner Portal 20251231
+
+-This site is a full-service commercial construction company.`
+        };
+
+        // Select Template Function
+        function selectTemplate(type) {
+            const templateDisplay = document.getElementById('templateDisplay');
+            const templateContent = document.getElementById('templateContent');
+            const copyNotification = document.getElementById('copyNotification');
+            
+            templateContent.textContent = templates[type];
+            templateDisplay.classList.remove('hidden');
+            copyNotification.classList.add('hidden');
+            
+            // Smooth scroll to template
+            templateDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Copy Template Function
+        function copyTemplate() {
+            const templateContent = document.getElementById('templateContent');
+            const copyNotification = document.getElementById('copyNotification');
+            
+            navigator.clipboard.writeText(templateContent.textContent).then(() => {
+                copyNotification.classList.remove('hidden');
+                setTimeout(() => {
+                    copyNotification.classList.add('hidden');
+                }, 3000);
+            }).catch(err => {
+                alert('Failed to copy template: ' + err);
+            });
+        }
+    </script>
+</body>
+</html>
