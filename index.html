@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Partner Portal Dispute Template Generator</title>
+    <title>🅿 Partner Portal Dispute</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -29,15 +29,22 @@
         <div class="container mx-auto px-6 py-4">
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Partner Portal Dispute</h1>
+                    <h1 class="text-2xl font-bold text-gray-800 dark:text-white">🅿 Partner Portal Dispute</h1>
                     <p class="text-sm text-gray-600 dark:text-gray-400">Priority 1 Categorization Template Generator</p>
                 </div>
-                <button id="themeToggle" class="p-3 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200">
-                    <svg class="w-6 h-6 text-gray-800 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path class="hidden dark:block" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                        <path class="block dark:hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-                    </svg>
-                </button>
+                <div class="flex items-center gap-4">
+                    <!-- Live Date/Time Display -->
+                    <div class="text-right">
+                        <div id="liveClock" class="text-lg font-bold text-blue-600 dark:text-blue-400 font-mono tabular-nums"></div>
+                        <div id="liveDate" class="text-sm text-gray-500 dark:text-gray-400 font-mono"></div>
+                    </div>
+                    <button id="themeToggle" class="p-3 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200">
+                        <svg class="w-6 h-6 text-gray-800 dark:text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path class="hidden dark:block" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            <path class="block dark:hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -109,30 +116,64 @@
     <!-- Footer -->
     <footer class="bg-white dark:bg-dark-card mt-12 py-6 transition-colors duration-300">
         <div class="container mx-auto px-6 text-center text-gray-600 dark:text-gray-400">
-            <p>Partner Portal Dispute Template Generator © 2025</p>
+            <p>🅿 Partner Portal Dispute Template Generator © 2025</p>
         </div>
     </footer>
 
     <script>
-        // Theme Toggle
+        // ── Helpers ──────────────────────────────────────────────────────────
+        function getTodayCompact() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}${m}${d}`;            // e.g. "20260303"
+        }
+
+        function formatDisplayDate(now) {
+            return now.toLocaleDateString('en-US', {
+                weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+            });
+        }
+
+        // ── Live Clock ────────────────────────────────────────────────────────
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('liveClock').textContent = `${hh}:${mm}:${ss} UTC${getUTCOffset(now)}`;
+            document.getElementById('liveDate').textContent  = formatDisplayDate(now);
+        }
+
+        function getUTCOffset(now) {
+            const off = -now.getTimezoneOffset();
+            const sign = off >= 0 ? '+' : '-';
+            const h = String(Math.floor(Math.abs(off) / 60)).padStart(2, '0');
+            const m = String(Math.abs(off) % 60).padStart(2, '0');
+            return `${sign}${h}:${m}`;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // ── Theme Toggle ──────────────────────────────────────────────────────
         const themeToggle = document.getElementById('themeToggle');
         const html = document.documentElement;
-
-        // Check for saved theme preference or default to light mode
         const currentTheme = localStorage.getItem('theme') || 'light';
-        if (currentTheme === 'dark') {
-            html.classList.add('dark');
-        }
+        if (currentTheme === 'dark') html.classList.add('dark');
 
         themeToggle.addEventListener('click', () => {
             html.classList.toggle('dark');
-            const theme = html.classList.contains('dark') ? 'dark' : 'light';
-            localStorage.setItem('theme', theme);
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
         });
 
-        // Template Data
-        const templates = {
-            uncat: `Hi All,
+        // ── Template Data (date injected at call time) ─────────────────────
+        function getTemplates() {
+            const d = getTodayCompact();   // always fresh
+
+            return {
+                uncat: `Hi All,
 
 We received a Priority1 Categorization Dispute via Partner Portal 2025/12/30 09:55:35 UTC
 
@@ -141,11 +182,11 @@ http://k9natural.uk
 k9natural.uk(uncat)
 ⇒Primary: Pets/Veterinarian;added
 ⇒Tags: Disputed, Immutable; added
-Comment: P1 dispute Partner Portal 20251230
+Comment: P1 dispute Partner Portal ${d}
 
 -This site is offers food for pets.`,
 
-            changed: `Hi All,
+                changed: `Hi All,
 
 We received a Priority1 Categorization Dispute via Partner Portal 2025/12/29 13:20:19 UTC
 
@@ -156,11 +197,11 @@ Primary: Adult/Porn; changed
 Tags: InTheClear; changed
 ⇒Primary: Fashion & Beauty
 ⇒Tags: Disputed, Immutable
-Comment: P1 dispute Partner Portal 20251229
+Comment: P1 dispute Partner Portal ${d}
 
 -This site offers wraps products in online shop.`,
 
-            retained: `Hi All,
+                retained: `Hi All,
 
 We received a Priority1 Categorization Dispute via Partner Portal 2025/12/29 21:06:28 UTC
 
@@ -170,11 +211,11 @@ tfrsrch.com
 Primary: Health; changed
 Tags: Disputed,Immutable; retained
 ⇒Primary: Computing & Internet
-Comment: P1 dispute Partner Portal 20251230
+Comment: P1 dispute Partner Portal ${d}
 
 -This site is a browser hijacker/adware.`,
 
-            removed: `Hi All,
+                removed: `Hi All,
 
 We received a Priority1 Categorization Dispute via Partner Portal 2025/12/30 21:03:52 UTC
 
@@ -185,38 +226,34 @@ Primary: Architecture; changed
 Security: Phishing Sites; removed
 ⇒Primary: Business & Commercial
 ⇒Tags: Disputed,Immutable
-Comment: P1 dispute Partner Portal 20251231
+Comment: P1 dispute Partner Portal ${d}
 
 -This site is a full-service commercial construction company.`
-        };
+            };
+        }
 
-        // Select Template Function
+        // ── Select Template ───────────────────────────────────────────────────
         function selectTemplate(type) {
-            const templateDisplay = document.getElementById('templateDisplay');
-            const templateContent = document.getElementById('templateContent');
+            const templateDisplay  = document.getElementById('templateDisplay');
+            const templateContent  = document.getElementById('templateContent');
             const copyNotification = document.getElementById('copyNotification');
-            
-            templateContent.textContent = templates[type];
+
+            templateContent.textContent = getTemplates()[type];
             templateDisplay.classList.remove('hidden');
             copyNotification.classList.add('hidden');
-            
-            // Smooth scroll to template
+
             templateDisplay.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        // Copy Template Function
+        // ── Copy Template ─────────────────────────────────────────────────────
         function copyTemplate() {
-            const templateContent = document.getElementById('templateContent');
+            const templateContent  = document.getElementById('templateContent');
             const copyNotification = document.getElementById('copyNotification');
-            
+
             navigator.clipboard.writeText(templateContent.textContent).then(() => {
                 copyNotification.classList.remove('hidden');
-                setTimeout(() => {
-                    copyNotification.classList.add('hidden');
-                }, 3000);
-            }).catch(err => {
-                alert('Failed to copy template: ' + err);
-            });
+                setTimeout(() => copyNotification.classList.add('hidden'), 3000);
+            }).catch(err => alert('Failed to copy template: ' + err));
         }
     </script>
 </body>
